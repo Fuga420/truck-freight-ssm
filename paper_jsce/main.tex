@@ -1,0 +1,510 @@
+% !TeX program = uplatex
+% 土木学会論文集（和文）投稿用の暫定ドラフト
+% 本ファイルは公式配布テンプレートそのものではない．投稿前には最新版の
+% 原稿作成例および投稿要項と照合すること．詳細は build_check.md を参照．
+\documentclass[uplatex,a4paper,10pt,dvipdfmx]{jsarticle}
+
+\usepackage[top=19mm,bottom=24mm,left=20mm,right=20mm,footskip=10mm]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{newtxtext}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multicol}
+\usepackage{xurl}
+
+% 土木学会論文集和文原稿作成例に合わせた基本設定．
+\setlength{\columnsep}{6mm}
+\linespread{1.05}\selectfont
+\pagestyle{plain}
+\renewcommand{\thesection}{\arabic{section}.}
+
+% フッタ中央に9 ptで暫定ページ番号を付与し，図表キャプションの折返しインデントを定義．
+\makeatletter
+\renewcommand{\@oddfoot}{\hfil{\fontsize{9pt}{11pt}\selectfont\thepage}\hfil}
+\renewcommand{\@evenfoot}{\hfil{\fontsize{9pt}{11pt}\selectfont\thepage}\hfil}
+\newlength{\jscecapwd}
+\newcommand{\jscecaption}[2]{%
+  \begingroup
+  \fontsize{9pt}{11pt}\selectfont
+  \sbox0{{\gtfamily\bfseries #1}\quad #2}%
+  \ifdim\wd0>\linewidth
+    \settowidth{\jscecapwd}{{\gtfamily\bfseries #1}\quad}%
+    \raggedright\noindent\hangindent=\jscecapwd\hangafter=1%
+    {\gtfamily\bfseries #1}\quad #2\par
+  \else
+    \centering
+    {\gtfamily\bfseries #1}\quad #2\par
+  \fi
+  \endgroup
+}
+\makeatother
+
+% 原稿作成例の見出し階層：章（11 pt），節・項（10 pt）．
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {2\baselineskip}{\baselineskip}%
+  {\normalfont\gtfamily\bfseries\fontsize{11pt}{13pt}\selectfont}}
+\renewcommand{\thesubsection}{(\arabic{subsection})}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}%
+  {\baselineskip}{0pt}%
+  {\normalfont\gtfamily\bfseries\fontsize{10pt}{12pt}\selectfont}}
+\renewcommand{\thesubsubsection}{\alph{subsubsection})}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{\z@}%
+  {0pt}{0pt}%
+  {\normalfont\gtfamily\bfseries\fontsize{10pt}{12pt}\selectfont}}
+\makeatother
+
+% 参考文献の引用は，複数引用も含め上付き 1),5) 形式とし，リストも右括弧付き番号・9 ptとする．
+\makeatletter
+\def\@citex[#1]#2{\leavevmode
+  \let\@citea\@empty
+  \@cite{\@for\@citeb:=#2\do
+    {\@citea\def\@citea{),}%
+     \edef\@citeb{\expandafter\@firstofone\@citeb\@empty}%
+     \if@filesw\immediate\write\@auxout{\string\citation{\@citeb}}\fi
+     \@ifundefined{b@\@citeb}{\hbox{\reset@font\bfseries ?}%
+       \G@refundefinedtrue
+       \@latex@warning
+         {Citation `\@citeb' on page \thepage \space undefined}}%
+     {\@cite@ofmt{\csname b@\@citeb\endcsname}}}}{#1}}
+\renewcommand{\@cite}[2]{\textsuperscript{#1)}}
+\renewcommand{\@biblabel}[1]{#1)}
+\renewenvironment{thebibliography}[1]{%
+  \par\vspace{\baselineskip}%
+  \begin{center}{\normalfont\gtfamily\bfseries\fontsize{10pt}{12pt}\selectfont REFERENCES}\end{center}%
+  \fontsize{9pt}{11pt}\selectfont
+  \list{\@biblabel{\@arabic\c@enumiv}}%
+       {\settowidth\labelwidth{\@biblabel{#1}}%
+        \leftmargin\labelwidth
+        \advance\leftmargin\labelsep
+        \itemsep=2pt
+        \parsep=0pt
+        \@openbib@code
+        \usecounter{enumiv}%
+        \let\p@enumiv\@empty
+        \renewcommand\theenumiv{\@arabic\c@enumiv}}%
+  \sloppy
+  \clubpenalty4000
+  \@clubpenalty\clubpenalty
+  \widowpenalty4000%
+  \sfcode`\.\@m}
+ {\def\@noitemerr
+   {\@latex@warning{Empty `thebibliography' environment}}%
+  \endlist}
+\makeatother
+
+\newcommand{\jtitle}{
+宅配便取扱個数の構造変化に関する時系列分析\\
+―状態空間モデルによる分解と予測評価―
+}
+\newcommand{\jauthors}{
+寺嶋 風雅\textsuperscript{1}・赤羽根 悠吾\textsuperscript{2}・冬木 拓実\textsuperscript{1}・樋口 知之\textsuperscript{3}
+}
+\newcommand{\jaffiliations}{
+\textsuperscript{1}非会員　中央大学大学院（〒112-8551 東京都文京区春日1-13-27）\\
+\textsuperscript{2}非会員　中央大学（〒112-8551 東京都文京区春日1-13-27）\\
+\textsuperscript{3}非会員　中央大学理工学術院（〒112-8551 東京都文京区春日1-13-27）\\
+E-mail: a21.gn8t@gmail.com（Corresponding Author：寺嶋 風雅）
+}
+
+\begin{document}
+
+% タイトル部分は本文より左右10 mmずつ狭い1段組とする．
+\begin{center}
+  \begin{minipage}{150mm}
+      \centering
+      {\gtfamily\bfseries\fontsize{20pt}{24pt}\selectfont \jtitle\par}
+      \vspace{15mm}
+      {\fontsize{12pt}{15pt}\selectfont \jauthors\par}
+      \vspace{5mm}
+      {\fontsize{9pt}{12pt}\selectfont \jaffiliations\par}
+      \vspace{10mm}
+      {\fontsize{9pt}{12pt}\selectfont\setlength{\parindent}{1zw}\indent
+      本研究は，日本の宅配便取扱個数の長期月次系列（2002年4月〜2026年2月）を対象に，状態空間モデルを用いて観測系列の構造変化をトレンド，時変月次季節成分，イベント期間の水準差，および2022年8月の統計切替に伴う水準補正に分解した．推定の結果，需要の長期上昇と季節ピークの相対的縮小（通年平準化）に加え，COVID初期波の有意な正の水準差と統計接続後の負の水準補正を区別して記述できた．傾きノイズ分散を0に固定した仕様でも主要係数，成分分解および直近期間の条件付き予測誤差は基準モデルと概ね一致し，標準化一歩先予測誤差に有意な自己相関は認められなかった．一方，水準ノイズ分散の強い制約では適合度と係数が変化するため，各係数は因果効果ではなく指定期間に対応するモデル上の水準差として解釈する．\par}
+      \vspace{\baselineskip}
+      {\fontsize{10pt}{12pt}\selectfont
+      \newlength{\kwlabelwd}\settowidth{\kwlabelwd}{{\bfseries\itshape Key Words:\ }}%
+      \raggedright\noindent\hangindent=\kwlabelwd\hangafter=1%
+      {\bfseries\itshape Key Words:\ }\textit{parcel delivery volume, state space model, structural change, time series analysis, forecast evaluation}\par}
+      \vspace{10mm}
+  \end{minipage}
+\end{center}
+
+% multicols を用いることで，最終ページの2段組を揃えた後に英文要旨を置く．
+\begin{multicols}{2}
+
+\section{はじめに}
+宅配便取扱個数は，物流需要や消費行動の変化を月次で把握するための重要な基礎系列である．近年は，電子商取引（EC）の利用拡大\cite{morganti2014}，運賃改定，COVID-19期の行動変化や物流部門の変動\cite{vilko2024}など，取扱個数に関係し得る要因が複合化している．国内の土木計画学・物流分野においても，宅配需要拡大に伴う不在率・再配達問題\cite{takahashi2018}や，物流環境の変化を踏まえた貨物車利用動向の把握\cite{masuda2022}が検討されてきた．これらを長期的な物流計画や輸送能力整備の基礎資料として活用するには，観測系列を長期トレンド，時変する月次季節性，および特定期間に対応する水準差へ分解し，各変動成分の性質を定量的に把握する必要がある．
+
+さらに，日本の公的月次統計では2022年8月以降に旧統計から後続統計への切替が生じており，両統計は対象事業者数や集計範囲が完全に同一ではない．このため，接続後の系列に現れる水準段差をそのまま需要の変化として解釈すると，近年の需要動向を見誤る恐れがある．観測系列を適切に読み解くには，長期トレンド，月次季節成分，運賃改定期やCOVID期に対応するイベント期間の水準差，および統計接続に伴う水準補正を同一のモデル内で分離して記述することが不可欠である．
+
+関連研究では，物流需要の時系列予測に関する検討\cite{alqatawna2023}に加え，状態空間モデルを用いてトレンド，季節性および外部イベントに対応する変動を分離する枠組みが発展してきた\cite{harvey1989,durbin2012,tomiyama2024}．先行する検討においても，宅配便取扱個数を対象に局所線形トレンドと季節成分を含む状態空間モデルで外部要因を記述する問題設定が示されている\cite{akahane2024}．しかし，同研究の対象期間やイベント定義は2022年8月の統計切替以降を含まない．そこで本稿では，旧統計と後続統計を接続した長期月次系列を用い，統計接続後の水準補正を明示的に導入した上で，トレンド仕様・イベント終点設定の頑健性確認と情報条件を明示した予測評価を行う．
+
+本研究の目的は，日本の宅配便取扱個数の長期月次系列を対象に，状態空間モデルを用いて構造変化を分解し，統計接続補正と需要構造の変化を区別して明らかにすることである．本研究の貢献は三点に整理される．第一に，旧統計と後続統計の接続系列に対し，統計切替に伴う水準差を需要変化から分離して評価した点である．第二に，時変するトレンドと月次季節成分，および複数イベント期間の水準差を同時推定し，需要の長期上昇や季節変動の通年平準化と短期ショックの関係を定量的に記述した点である．第三に，傾きノイズ固定・水準ノイズ制約・イベント終点変更に対する頑健性確認と条件付き予測評価を通じて，構造分解モデルの適用範囲と識別上の留意点を整理した点である．
+
+本稿の構成は以下のとおりである．第2章では使用データ，統計接続およびイベント設定を説明する．第3章では状態空間モデルの数式構成と比較仕様を定義する．第4章では基準モデルの推定結果，成分分解および残差診断を示す．第5章ではトレンド仕様とCOVID期終点設定に対する頑健性を確認する．第6章では無条件予測と条件付き予測の情報条件を区別した予測評価を行い，第7章で結論と今後の課題をまとめる．
+
+\section{使用データとイベント設定}
+
+\subsection{使用データ}
+本研究では，国土交通省「トラック輸送情報」\cite{mlit_truck_transport}に掲載された宅配便貨物取扱個数と，同統計の廃止後に国土交通省「国土交通月例経済」（交通分野）\cite{mlit_monthly_economic}で公表される宅配便貨物取扱個数を用いる．前者は2002年4月から2022年7月までの244か月（月平均約295.7百万個），後者は2022年8月から2026年2月までの43か月（月平均約392.5百万個）であり，分析対象は計287か月の月次系列である．宅配便取扱個数は千個単位で記録されている．旧統計の宅配貨物取扱事業者は2022年7月時点で大手14社であるのに対し，後続統計はヤマト運輸，SGホールディングスおよび日本郵便の大手3社に基づく．したがって，両系列は同じ母集団を観測した完全に同質な系列ではない．接続済み月次系列の推移を図-\ref{fig:section2-connected}に示す．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/section2_connected_series.png}
+  \refstepcounter{figure}\label{fig:section2-connected}\\[-1mm]
+  \jscecaption{図-\thefigure}{接続済み月次宅配便取扱個数の推移と主要期間}
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+\subsection{統計接続と目的変数}
+接続済み系列では，比率補正や水準合わせを行わず，2022年7月までの旧統計と2022年8月以降の後続統計の公表値を月次で直接連結した．後続統計への切替後に生じ得る対象範囲・集計方法の差を需要変化と区別するため，2022年8月以降を1とする後続統計ダミーを状態空間モデルに含める．これは統計接続に伴う水準補正項であり，需要減少または統計変更の因果効果を表すものではない．また，このダミーは2022年8月以降に一定の対数水準差が存在すると仮定した近似的な補正であり，旧統計と後続統計の非同質性を完全に除去するものではない．
+
+目的変数は，接続済み宅配便取扱個数の自然対数$y_t=\log(q_t)$として定義する．ここで，$q_t$は時点$t$の宅配便取扱個数である．この変換により，イベント係数は対数取扱個数に対する比率的な水準差として解釈できる．
+
+\subsection{イベント変数}
+基準モデルでは，表-\ref{tab:data-events}に示す5個の期間ダミーを用いる．各期間の設定は国内の主要な社会・物流上の節目に基づく．運賃改定期ダミーは，大手宅配事業者（ヤマト運輸等）による相次ぐ基本運賃改定が開始された2017年10月からCOVID-19拡大直前の2019年12月までとした．COVID期ダミーは，全国的な行動変容が始まった2020年3月から，COVID-19が5類感染症へ移行した2023年5月\cite{mhlw_covid5rui}までとした．さらに，第1回緊急事態宣言が発令された2020年4月から5月をCOVID初期波ダミー，緊急事態宣言が断続的に発令され第4回宣言が全面解除された2021年1月から9月を2021年局面ダミーとして設定し，COVID期に対応する持続的な水準差に対する各局面の追加的な水準差を表現する．後続統計ダミーは統計切替時点の2022年8月以降を1とする．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \refstepcounter{table}\label{tab:data-events}
+  \jscecaption{表-\thetable}{イベント変数の定義}
+  \vspace{1.5mm}
+  \fontsize{9pt}{11pt}\selectfont
+  \renewcommand{\arraystretch}{1.0}
+  \setlength{\tabcolsep}{1.5pt}
+  \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.45\linewidth}@{}}
+  \toprule
+  イベント & 期間 & モデル上の解釈 \\
+  \midrule
+  運賃改定期 & \mbox{2017/10--2019/12} & 基本運賃改定期の水準差． \\
+  COVID期 & \mbox{2020/03--2023/05} & COVID期の主たる水準差． \\
+  \mbox{COVID初期波} & \mbox{2020/04--2020/05} & 初期波の追加的水準差． \\
+  2021年局面 & \mbox{2021/01--2021/09} & 2021年局面の追加的水準差． \\
+  後続統計接続 & \mbox{2022/08以降} & 統計接続に伴う水準補正． \\
+  \bottomrule
+  \end{tabular}
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+なお，旧統計には2018年4月の一部事業者における集計方法変更により，それ以前との時系列上の連続性が担保されない旨の注記がある．この変更は運賃改定期ダミーの対象期間内に位置するため，同ダミーの係数には統計上の不連続に伴う水準差が含まれ得る点に留意する．
+
+\section{分析方法}
+
+\subsection{状態空間モデルの構成}
+第2章で定義した対数宅配便取扱個数を，トレンド，月次季節成分，イベントに対応する水準差および観測誤差に分解する．この状態空間表現は，構造時系列モデルの標準的な定式化\cite{harvey1989,durbin2012}に基づく．時点$t$の観測方程式を次式で表す．
+\begin{equation}
+y_t=\mu_t+\gamma_t+\boldsymbol{\beta}^{\prime}\boldsymbol{d}_t+\varepsilon_t .
+\end{equation}
+ここで，$y_t$は対数宅配便取扱個数，$\mu_t$はトレンド成分，$\gamma_t$は季節成分，$\boldsymbol{d}_t$はイベントダミーのベクトル，$\boldsymbol{\beta}$はその係数ベクトル，$\varepsilon_t$は観測誤差である．本研究では，これらの成分を状態空間表現により同時に推定することで，長期的な変動と特定期間に対応する水準差とを区別する．
+
+状態ベクトルは，レベル，傾きおよび11個の季節状態から構成し，季節周期を12か月とした．季節状態は，過去11個の状態の負の和を用いるダミー変数型の遷移とし，季節成分の和がゼロとなる制約を与えた\cite{durbin2012,kitagawa2005}．観測誤差，水準ノイズ，傾きノイズおよび季節ノイズの分散は，観測共分散および状態共分散の対角要素として推定した．初期状態はdiffuse initializationにより扱い，推定はstatsmodelsのMLEModelに基づく尤度最大化で行った\cite{seabold2010}．
+
+\subsection{トレンドおよび季節成分}
+ここでは，局所線形トレンドモデルを基準モデルと呼ぶ．基準モデルのトレンドには，水準と傾きの双方の時間的変化を許す局所線形トレンドを用いる．状態方程式は次式である．
+\begin{equation}
+\label{eq:trend-level}
+\mu_{t+1}=\mu_t+\delta_t+\eta_{\mu,t},
+\end{equation}
+\begin{equation}
+\label{eq:trend-slope}
+\delta_{t+1}=\delta_t+\eta_{\delta,t}.
+\end{equation}
+ここで，$\delta_t$はトレンドの傾き，$\eta_{\mu,t}$および$\eta_{\delta,t}$は，それぞれ水準ノイズおよび傾きノイズである．この構造により，トレンドは月次系列の長期的な変動に応じて水準と傾きを変化させることができる．
+
+季節成分$\gamma_t$は，12か月周期の繰返しを表す月次の状態成分として導入し，ダミー変数型の状態方程式を次式で与える．
+\begin{equation}
+\label{eq:seasonal}
+\gamma_{t+1}=-\sum_{j=0}^{10}\gamma_{t-j}+\eta_{\gamma,t}.
+\end{equation}
+ここで，$\eta_{\gamma,t}$は季節ノイズである．季節成分に確率的変動を許すことで，季節パターンの経年変化を捉えるとともに，特定月に集中する変動をイベント項へ過度に帰属させることを防ぐ．
+
+観測誤差および各状態ノイズは，互いに独立な平均0の正規分布に従うと仮定する．
+\begin{equation}
+\label{eq:noise-dist}
+\begin{aligned}
+\varepsilon_t &\sim \mathcal{N}(0,\sigma_\varepsilon^2), &
+\eta_{\mu,t} &\sim \mathcal{N}(0,\sigma_\mu^2), \\
+\eta_{\delta,t} &\sim \mathcal{N}(0,\sigma_\delta^2), &
+\eta_{\gamma,t} &\sim \mathcal{N}(0,\sigma_\gamma^2).
+\end{aligned}
+\end{equation}
+ここで，$\sigma_\varepsilon^2$，$\sigma_\mu^2$，$\sigma_\delta^2$および$\sigma_\gamma^2$は，それぞれ観測誤差，水準ノイズ，傾きノイズおよび季節ノイズの分散パラメータである．観測誤差および状態ノイズの同時点の共分散は対角形として扱い，ノイズ間の共分散パラメータは推定しない．
+
+\subsection{イベント効果と係数の解釈}
+イベントダミーのベクトルは，
+\begin{equation}
+\label{eq:event-vector}
+\boldsymbol{d}_t=
+\begin{pmatrix}
+\mathit{hike}_t \\
+\mathit{covid}_t \\
+\mathit{wave1}_t \\
+\mathit{covid21}_t \\
+\mathit{poststat}_t
+\end{pmatrix}
+\end{equation}
+とする．各変数が1となる期間は表-\ref{tab:data-events}に示したとおりである．COVID初期波ダミーおよび2021年局面ダミーはCOVID期ダミーと重複し，COVID期に対応する持続的な水準差に加えて，それぞれの局面における追加的な水準差を表現する．後続統計ダミーは統計接続に伴う水準補正を表す変数であり，需要減少を表すものではない．
+
+目的変数が対数尺度であるため，イベント変数$j$の係数$\beta_j$は，$\exp(\beta_j)-1$により比率的な水準差へ換算できる．ただし，これらのダミー変数は観測されない需要要因や事業者別施策を網羅的に統制するものではないため，本稿全体を通じて，各係数は指定期間に対応するモデル上の条件付き水準差として解釈し，厳密な因果効果とは区別する．
+
+\subsection{比較仕様}
+第5章では，トレンド仮定に対する主結果の頑健性を確認する．固定傾きモデル（傾きノイズ分散を0に固定した仕様，以下，固定傾きモデル）は，式(\ref{eq:trend-level})の水準ノイズ分散$\sigma_\mu^2$を残したまま，式(\ref{eq:trend-slope})の傾きノイズ分散$\sigma_\delta^2$を0に固定するものである．したがって，基準モデルと固定傾きモデルの差は，傾きの時間変化を許すか否かにある．両仕様では，季節成分および式(\ref{eq:event-vector})のイベントダミーを共通に用いる．
+
+\subsection{推定，診断および予測評価}
+パラメータは状態空間モデルの尤度に基づき推定する．仕様間の比較には，対数尤度，AIC\cite{akaike1974}およびBIC\cite{schwarz1978}を用いる．また，モデル妥当性を確認するため，事後平滑化残差に加え，状態空間モデルの標準的な診断対象である標準化一歩先予測誤差（拡散初期期間を除く$t\ge 14$）に対するLjung--Box検定および自己相関関数（ACF）を確認する\cite{harvey1989,durbin2012}．
+
+予測面からの補助的な検証として，第6章では直近期間評価を行う．直近期間評価では，2002年4月から2023年12月を学習期間，2024年1月から2026年2月を評価期間とする起点固定の多段階予測（$h=1,\dots,26$）を実施し，原系列の取扱個数尺度でRMSE，MAE，MAPEおよびMASEを算出する．状態空間モデルの条件付き予測（conditional forecast）では評価期間の外生ダミーを既知として与えるため，外生情報を用いない無条件予測との比較では情報条件の違いを区別して解釈する．
+
+\section{状態空間モデルによる構造変化の推定結果}
+
+本章では，第2章で定義した接続済み宅配便取扱個数系列に対する基準モデルの推定結果を示す．
+
+\subsection{基準モデルの適合と成分分解}
+基準モデルは287か月の対数系列に対して正常に収束し，対数尤度は584.0694，AICは$-1124.1$，BICは$-1043.6$であった．観測値と適合値，トレンド，季節成分および事後平滑化残差を図-\ref{fig:section4-tr0-components}に示す．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/section4_tr0_components_column.png}
+  \refstepcounter{figure}\label{fig:section4-tr0-components}\\[-1mm]
+  \jscecaption{図-\thefigure}{基準モデルの成分分解（縦点線は2020年3月のCOVID期開始および2022年8月の統計切替を示す）}
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+観測値と適合値は月次の季節変動と長期的な水準上昇に概ね追随している．トレンド成分$\hat{\mu}_{t|T}$は2002年以降の長期的な上昇基調を基本としつつ，2007〜2009年頃に郵政民営化・業界再編や景気後退期に対応する局所的な起伏を示した後，2015〜2017年頃にEC拡大に伴う伸びの加速を経て，2022年8月の統計切替（右側の縦点線）を跨いでも滑らかに上昇を続けている．
+
+特筆すべき知見として，時変する季節成分$\hat{\gamma}_{t|T}$（季節ノイズ分散$\hat{\sigma}_\gamma^2=5.36\times10^{-5}$，$p<0.001$）には明確な振幅縮小傾向が認められる．対数尺度における12月（歳暮・年末商戦期）の季節ピークは2002年頃の約$+0.40$から2025年頃の約$+0.25$へと段階的に低下し，7月（中元期）の夏季ピークも約$+0.17$から約$+0.09$へ縮小している．これは，宅配便需要が季節贈答中心の変動構造から，ECを介した日常的・通年的な利用構造へと平準化してきたことを示唆する．
+
+事後平滑化残差は$\hat{\varepsilon}_{t|T}=y_t-\hat{\mu}_{t|T}-\hat{\gamma}_{t|T}-\hat{\boldsymbol{\beta}}^{\prime}\boldsymbol{d}_t$として定義される．図-\ref{fig:section4-tr0-components}最下段のとおり平均0の周囲で変動し，一部の時点で大きな正負の乖離を示す．対数尺度における残差標準偏差は0.01072，RMSEは0.01070である．なお，この標準偏差が後述の観測誤差標準偏差の推定値（$\hat{\sigma}_\varepsilon=\sqrt{2.34\times10^{-4}}\approx 0.01530$）より小さいのは，全期間データを用いるカルマン平滑化の縮小効果によるものである．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \refstepcounter{table}\label{tab:section4-tr0-coefficients}
+  \jscecaption{表-\thetable}{基準モデルのパラメータ推定結果}
+  \vspace{1.5mm}
+  \fontsize{9pt}{11pt}\selectfont
+  \renewcommand{\arraystretch}{0.95}
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    パラメータ & 推定値 & 標準誤差 & $p$値 & 比率(\%) \\
+    \midrule
+    \multicolumn{5}{l}{\textit{イベント・接続係数}} \\
+    運賃改定期\textsuperscript{*} & $-0.02335$ & $0.02721$ & $0.391$ & $-2.308$ \\
+    COVID期 & $0.03047$ & $0.01865$ & $0.102$ & $+3.094$ \\
+    COVID初期波 & $0.05120$ & $0.01787$ & $0.004$ & $+5.253$ \\
+    2021年局面 & $0.01618$ & $0.01263$ & $0.200$ & $+1.631$ \\
+    後続統計接続 & $-0.04530$ & $0.02464$ & $0.066$ & $-4.429$ \\
+    \midrule
+    \multicolumn{5}{l}{\textit{分散パラメータ}} \\
+    観測誤差 ($\sigma_\varepsilon^2$) & $2.34\times10^{-4}$ & $3.71\times10^{-5}$ & $<0.001$ & --- \\
+    水準ノイズ ($\sigma_\mu^2$) & $7.40\times10^{-5}$ & $1.79\times10^{-5}$ & $<0.001$ & --- \\
+    傾きノイズ ($\sigma_\delta^2$) & $2.26\times10^{-11}$ & $1.77\times10^{-8}$ & $0.999$ & --- \\
+    季節ノイズ ($\sigma_\gamma^2$) & $5.36\times10^{-5}$ & $1.41\times10^{-5}$ & $<0.001$ & --- \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{1mm}\raggedright\fontsize{9pt}{11pt}\selectfont
+  注）比率は$100\{\exp(\hat{\beta}_j)-1\}$．\textsuperscript{*}運賃改定期には2018年4月の集計方法変更に伴う不連続が含まれ得る．\par
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+\subsection{イベント係数の推定結果と識別上の性質}
+基準モデルのパラメータ推定結果を表-\ref{tab:section4-tr0-coefficients}に示す．イベント係数のうち，5\%水準で統計的に有意であったのは第1回緊急事態宣言期に対応するCOVID初期波ダミー（$+5.253\%$，$p=0.004$）のみである．COVID期ダミー（$+3.094\%$，$p=0.102$），2021年局面ダミー（$+1.631\%$，$p=0.200$），および2018年4月の集計変更を期間内に含む運賃改定期ダミー（$-2.308\%$，$p=0.391$）はいずれも点推定の符号は想定と整合的であるものの，5\%水準では有意に至らない．
+
+この結果は，状態空間モデルにおける確率的トレンド水準$\mu_t$と長期ステップダミーの識別競合によって説明できる．表-\ref{tab:section4-tr0-coefficients}のとおり，水準ノイズ分散$\hat{\sigma}_\mu^2=7.40\times10^{-5}$は強く有意（$p<0.001$）であり，緩やかな水準変化はトレンド成分$\mu_t$自体にも吸収され得る．その結果，2か月間の急激な変化を捉えるCOVID初期波ダミーは標準誤差が相対的に小さく明確に識別される一方，1〜3年規模の長期ダミーではトレンドとの切り分けに伴う不確実性が標準誤差に反映される．このトレンド硬さとイベント係数の関係は第5章(2)で定量的に検証する．また，傾きノイズ分散$\hat{\sigma}_\delta^2$は$2.26\times10^{-11}$と非負パラメータ空間の境界近傍に推定されており，境界点では通常のWald漸近分布が標準形から外れる点も踏まえ，第5章(1)で固定傾き仕様との直接比較を行う．
+
+\subsection{統計接続後の水準補正}
+後続統計ダミーの推定値は$-0.04530$（比率換算で$-4.429\%$，95\%信頼区間：$-8.94\%\text{〜}+0.30\%$，$p=0.066$）であり，10\%水準で統計的に有意な負の水準差を示した．この変数は2022年8月以降を1とする統計接続用の補正項であり，旧統計（大手14社）から後続統計（大手3社）への切替に伴う対象範囲・集計方法の差をモデル内で分離するために導入した．したがって，この負の係数は近年の宅配便需要の縮小ではなく統計切替に伴う水準段差として解釈する．
+
+この推定値の外的妥当性を外部統計と照合して確認する．国土交通省「令和4年度 宅配便・メール便取扱実績について」\cite{mlit_parcel_fy2022}によれば，2022年度のトラック運送宅配便（49億2,508万個）のうち，「宅急便」「飛脚宅配便」「ゆうパック」の上位3便（後続統計の大手3社に相当）のシェアは約95.0\%，上位5便で約99.9\%を占める．したがって，旧統計（大手14社）から後続統計（大手3社）への切替に伴うカバレッジ縮小幅は概ね$-5.0\%$（上位5便対比で約$-4.9\%$）に相当する．月次接続系列のみから推定した後続統計ダミーの$-4.43\%$はこの外部実績値と極めて整合的であり，本モデルによる統計接続補正の妥当性を裏付けている．
+
+\subsection{残差診断と頑健性確認への橋渡し}
+基準モデルの事後平滑化残差に対するLjung--Box検定の$p$値は，ラグ12で$2.19\times10^{-7}$，ラグ24で$1.08\times10^{-5}$であった．自己相関関数を図-\ref{fig:section4-acf}(a)に示す．特にラグ12に負の自己相関（$-0.281$）がみられ，事後平滑化残差の絶対値上位には，郵政民営化前後（2007年7月：$+0.0478$，同年11月：$+0.0348$），消費税率引上げ直前（2014年3月：$+0.0407$，2019年9月：$+0.0275$），東日本大震災（2011年3月：$-0.0320$），大規模災害発生月（2018年9月：$-0.0290$）といった単発事象が集中していた．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/section4_residual_acf.png}
+  \refstepcounter{figure}\label{fig:section4-acf}\\[-1mm]
+  \jscecaption{図-\thefigure}{基準モデルの残差自己相関関数（破線は95\%信頼区間）}
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+一方，平滑化残差は平滑化フィルタの性質上，真のモデルであっても負の自己相関を持ち得るため，状態空間モデルのイノベーション診断にはカルマンフィルタに基づく標準化一歩先予測誤差（拡散初期期間を除く$t\ge 14$，$n=274$）を用いるのが標準的である\cite{durbin2012}．図-\ref{fig:section4-acf}(b)のとおり，標準化一歩先予測誤差（平均$0.078$，標準偏差$0.999$）の自己相関係数はラグ1〜24のすべてが95\%信頼区間内に収まり，Ljung--Box検定の$p$値はラグ12で$0.688$（$Q=9.17$），ラグ24で$0.945$（$Q=14.05$）と有意な自己相関は認められなかった．これにより，基準モデルは単発事象に伴う局所的乖離を残しつつも，系列全体の動的構造を概ね適切に捉えていると判断できる．
+
+また，基準モデルで推定された傾きノイズ分散$\sigma_\delta^2$は$2.26\times10^{-11}$と極めて小さい．そこで第5章では，傾きノイズ分散を0に固定した固定傾きモデルを含む比較仕様により，主結果の頑健性を確認する．
+
+\section{モデル仕様の頑健性確認}
+
+本章では，基準モデルを起点として，傾きノイズ分散を0に固定した固定傾きモデル，水準ノイズ分散を段階的に制約した水準ノイズ制約モデル，および決定的線形トレンドモデルを比較する．さらに，COVID期ダミーの終了時点設定に対する感度も確認する．トレンド仕様の比較結果を表-\ref{tab:section5-trend-comparison}に示す．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \refstepcounter{table}\label{tab:section5-trend-comparison}
+  \jscecaption{表-\thetable}{トレンド仕様・水準ノイズ制約の比較}
+  \vspace{1.5mm}
+  \fontsize{9pt}{11pt}\selectfont
+  \renewcommand{\arraystretch}{0.95}
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+    \toprule
+    仕様 & AIC & COVID期 & 初期波 & 後続統計 & 残差SD \\
+    \midrule
+    基準モデル & $-1124.1$ & $+3.09$ & $+5.25$ & $-4.43$ & $0.0107$ \\
+    固定傾き & $-1126.1$ & $+3.07$ & $+5.30$ & $-4.42$ & $0.0107$ \\
+    水準$0.5$倍 & $-1122.0$ & $+3.57$ & $+5.22$ & $-5.18$ & $0.0128$ \\
+    水準$0.25$倍 & $-1104.7$ & $+3.96$ & $+5.09$ & $-5.65$ & $0.0149$ \\
+    水準$0.1$倍 & $-1070.1$ & $+4.41$ & $+4.98$ & $-5.81$ & $0.0179$ \\
+    決定的線形\textsuperscript{*} & $-1022.0$ & $+6.94$ & $+6.51$ & $-3.08$ & $0.0271$ \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{1mm}\raggedright\fontsize{9pt}{11pt}\selectfont
+  注）イベント列は比率換算値(\%)，残差SDは事後平滑化残差の標準偏差（対数尺度）．\textsuperscript{*}決定的線形トレンドは未収束のため参考値．\par
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+\subsection{固定傾き仕様との比較}
+基準モデルと固定傾きモデルは，287か月の同一系列，同一の季節成分および5個のイベントダミーを用い，傾きノイズ分散$\sigma_\delta^2$の扱いだけが異なる．基準モデルの$\sigma_\delta^2$は$2.26\times10^{-11}$で境界に近く，固定傾きモデルではこれを0に固定した．両仕様は正常に収束し，対数尤度はともに584.1である．AICは基準モデルの$-1124.1$に対して固定傾きモデルが$-1126.1$，BICは$-1043.6$に対して$-1049.3$であり，ほぼ同じ尤度のもとで推定パラメータを1つ減らした分だけ固定傾きモデルの情報量基準が小さい．
+
+表-\ref{tab:section5-trend-comparison}のとおり，主要イベント係数の比率換算値は基準モデルと固定傾きモデルでほぼ一致する（運賃改定期はともに$-2.31\%$，2021年局面は$+1.63\%$前後，$p$値もCOVID初期波$0.004$，後続統計接続$0.063$と実質的に同一）．また，平滑化残差の標準偏差は両仕様とも0.0107，標準化一歩先予測誤差に対するLjung--Box検定の$p$値も固定傾きモデルでラグ12が$0.689$，ラグ24が$0.945$となり，基準モデルとほぼ同一であった．以上から，COVID初期波の正の水準差と統計接続後の水準補正を区別するという主結果は，傾きノイズの有無に依存しないことが確認された．
+
+\subsection{水準ノイズ分散制約によるトレンド硬さの比較}
+水準ノイズ制約モデルでは，固定傾きモデルで推定された水準ノイズ分散$\sigma_\mu^2$（$7.41\times10^{-5}$）を基準とし，その0.5，0.25，0.1倍に固定した．表-\ref{tab:section5-trend-comparison}に示すように，制約を強めるにつれて推定パラメータ数は固定傾きモデルより1つ減るにもかかわらず，対数尤度は581.0，572.3，555.0へ大きく低下し，AICは$-1122.0$，$-1104.7$，$-1070.1$へ悪化，残差標準偏差も0.0128から0.0179へ増加した．
+
+係数の符号方向は維持されるものの，トレンドを硬くするほどCOVID期ダミーは$+3.57\%$から$+4.41\%$へ，後続統計ダミーは$-5.18\%$から$-5.81\%$へ拡大する．これは，第4章(2)で指摘した確率的水準$\mu_t$と長期ステップダミーの識別競合を裏付けており，水準ノイズ分散を過度に小さく制約すると，本来は緩やかなトレンド変動に吸収されていた低周波変動が期間ダミーへ押し出されることを示している．
+
+\subsection{決定的線形トレンドモデルの扱い}
+決定的線形トレンドモデルは推定が未収束であった（対数尤度531.0，AIC $-1022.0$，BIC $-948.8$，残差標準偏差0.0271）．水準・傾きともに確率的変動を完全に禁じる仮定のもとでは，24年間の構造変化と期間ダミーが強く競合し最適化が不安定になりやすい．このため，同仕様は硬すぎるトレンド仮定が構造分解を不安定にし得ることを示す参考仕様にとどめる．
+
+\subsection{COVID期終点設定に対する感度分析}
+期間ダミーの終点設定が主結果に与える影響を確認するため，基準モデルにおいてCOVID期ダミーの終了月を2021年12月（M1），2022年3月（M2），2022年6月（M2b），2022年12月（M3），2023年5月（M4：基準），終点なし（M5）の6通りに変更した感度分析を行った（表-\ref{tab:section5-covid-window}）．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \refstepcounter{table}\label{tab:section5-covid-window}
+  \jscecaption{表-\thetable}{COVID期ダミー終点設定の感度分析}
+  \vspace{1.5mm}
+  \fontsize{9pt}{11pt}\selectfont
+  \renewcommand{\arraystretch}{0.95}
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrr@{}}
+    \toprule
+    仕様（終点） & 収束 & AIC & COVID期 & 初期波 & 後続統計 \\
+    \midrule
+    M1（2021/12） & 可 & $-1119.5$ & $+0.45$ & $+5.99$ & $-4.23$ \\
+    M2（2022/03） & 否 & $-1122.4$ & $+3.49$ & $+4.45$ & $-0.95$ \\
+    M2b（2022/06） & 否 & $-1124.7$ & $+3.70$ & $+5.10$ & $-2.10$ \\
+    M3（2022/12） & 可 & $-1124.0$ & $+3.08$ & $+5.12$ & $-4.13$ \\
+    M4（2023/05） & 可 & $-1124.1$ & $+3.09$ & $+5.25$ & $-4.43$ \\
+    M5（終点なし） & 否 & $-1125.1$ & $+5.06$ & $+4.47$ & $-4.41$ \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{1mm}\raggedright\fontsize{9pt}{11pt}\selectfont
+  注）M4が本稿の基準モデル．イベント列は比率換算値(\%)．収束「否」の仕様は参考値．\par
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+統計切替（2022年8月）の直前を終点とするM2・M2b，および終点を設けないM5では最尤推定が未収束となった．これは，傾きノイズ分散$\sigma_\delta^2$がゼロ境界付近にあることによる数値最適化上の不安定さに加え，統計切替直前の終点や片側ステップダミーが後続統計ダミーおよび確率的トレンドと強く競合するためと考えられる．一方，正常に収束したM1・M3・M4の比較では，5類移行時期に一致するM4が対数尤度・AIC・BICのすべてで最良である．さらに，M3とM4ではCOVID期（$+3.08\%$対$+3.09\%$），COVID初期波（$+5.12\%$対$+5.25\%$），後続統計接続（$-4.13\%$対$-4.43\%$）がいずれもほぼ一致し，M1でも初期波の正の水準差と後続統計接続の負の補正は維持された．この結果は，基準モデルの終点設定（M4）の妥当性と，主結果の終点変更に対する安定性を裏付けている．
+
+\subsection{近年の運賃改定ダミー追加に対する感度確認}
+基準モデルでは2017年10月からの運賃改定期を明示したが，近年も大手宅配事業者による基本運賃改定（2023年4月および2024年4月）が行われている．これらが接続系列の追加的な水準段差として識別されるかを確認するため，基準モデルに2023年4月以降を1とするステップダミー，および2024年4月以降を1とするステップダミーを個別または同時に追加した仕様を推定した．
+
+その結果，2023年4月以降ダミーの単独追加（比率換算$-1.05\%$，$p=0.832$，AIC $-1122.3$）および2024年4月以降ダミーの単独追加（$+0.31\%$，$p=0.912$，AIC $-1122.2$）はいずれも正常に収束したものの統計的に有意ではなく，AIC・BICともに基準モデル（AIC $-1124.1$）より悪化した．両ダミーの同時追加は未収束（AIC $-1120.4$）であった．いずれの追加仕様においても，COVID初期波（$+5.26\%\text{〜}+5.33\%$，$p\le 0.004$）および後続統計接続（$-4.36\%\text{〜}-4.49\%$，$p=0.061\text{〜}0.074$）の推定値は基準モデルとほぼ不変であり，近年の運賃改定を明示ダミーとして含めない基準仕様の簡潔性と頑健性が確認された．
+
+\subsection{本章のまとめ}
+基準モデルと固定傾きモデルは，情報量基準，主要イベント係数および残差診断がほぼ同一であり，傾きノイズ分散の有無に対して主結果は頑健である．また，COVID期終点設定や近年の運賃改定ダミー追加の感度分析からも，基準仕様（M4）が収束モデルの中で最良かつ安定的な推定結果を与えることが確認された．一方，水準ノイズ分散の過度な制約や決定的線形トレンドは適合度悪化や未収束を招くため，本稿では基準モデルを中心とし，固定傾きモデルを最重要の頑健性仕様として位置づける．
+
+\section{予測評価}
+本章では，状態空間モデルによる構造分解を補助的に検証するため，接続済み宅配便取扱個数系列の予測評価を行う．評価の中心には直近期間を対象とする設定を置き，基準モデルと固定傾きモデルの予測挙動の整合性および無条件ベンチマークとの差異を確認する．
+
+直近期間評価では，2002年4月から2023年12月までの261か月を学習期間，2024年1月から2026年2月までの26か月を評価期間とし，学習終点$T$（2023年12月）を起点とする多段階予測（$h=1,\dots,26$）を実施した．評価指標は，実測値と予測値を原系列の宅配便取扱個数スケールに戻して計算したRMSE，MAE，MAPEおよびMASEである．比較対象には，無条件ベンチマークとして季節ナイーブおよびSARIMA$(1,1,1)(1,1,1)_{12}$，構造分解モデルとしてSSM（基準モデル）およびSSM（固定傾き）を採用した．
+
+状態空間モデルでは，対数尺度の予測値を$\hat{q}_t=\exp(\hat{y}_t)$により原系列へ逆変換した．予測分散$F_{T+h}$を用いた対数正規バイアス補正$\exp(\frac{1}{2}F_{T+h})$は行っていないが，本系列の対数尺度予測分散から算出される補正幅は概ね$0.02\%\text{--}0.1\%$程度であり，MAPE（約$1.7\%$）に比べて十分小さい．また，MASEの分母には学習期間（$n=261$）の12か月季節ナイーブ誤差$d_{12}=(n-12)^{-1}\sum_{t=13}^{n}|q_t-q_{t-12}|$を用いた\cite{hyndman2006}．
+
+予測の情報条件を整理する．季節ナイーブおよびSARIMAは将来の外生変数を用いない無条件予測である．特に季節ナイーブ予測は，起点$T$（2023年12月）から多段階先を予測する設定のもとで$\hat{q}_{T+h}=q_{T+h-12\lceil h/12\rceil}$として学習期間最終12か月（2023年1月〜2023年12月）の実測値を周期的に繰り返すものであり，参照する12か月はすべて後続統計期間内に含まれる．一方，SSMの条件付き予測（conditional forecast）は，学習期間のみでパラメータを推定し，評価期間の目的変数を予測時に用いず，評価期間における式(\ref{eq:event-vector})の外生ダミーを既知として与えた予測である．直近期間評価（2024年1月〜2026年2月）では，評価期間の外生ダミーは全月$(0,0,0,0,1)$であり，すでに2022年8月に移行済みの後続統計レジームが継続することを既知とした設定に相当する．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \refstepcounter{table}\label{tab:section6-fixed-b}
+  \jscecaption{表-\thetable}{直近期間評価における予測評価}
+  \vspace{1.5mm}
+  \fontsize{9pt}{11pt}\selectfont
+  \renewcommand{\arraystretch}{1.0}
+  \setlength{\tabcolsep}{1.2pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+    \toprule
+    モデル & RMSE & MAE & MAPE(\%) & MASE \\
+    \midrule
+    季節ナイーブ（無条件） & 13,623 & 11,620 & 2.91 & 0.929 \\
+    SARIMA（無条件） & 16,687 & 13,965 & 3.50 & 1.117 \\
+    SSM（基準モデル） & 8,113 & 6,756 & 1.72 & 0.540 \\
+    SSM（固定傾き） & 8,135 & 6,729 & 1.71 & 0.538 \\
+    \bottomrule
+  \end{tabular*}
+  \par\vspace{1mm}\raggedright\fontsize{9pt}{11pt}\selectfont
+  注）季節ナイーブとSARIMA$(1,1,1)(1,1,1)_{12}$は無条件予測，SSMは評価期間の外生ダミーを既知とした条件付き予測．RMSE・MAEの単位は千個．\par
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+表-\ref{tab:section6-fixed-b}に直近期間評価の結果を，図-\ref{fig:section6-forecast}に実測値および各モデル予測値の推移を示す．無条件予測の季節ナイーブ（RMSE 13,623，MASE 0.929）およびSARIMA$(1,1,1)(1,1,1)_{12}$（RMSE 16,687，MASE 1.117）に対し，SSM（基準モデル）はRMSE 8,113，MAE 6,756，MAPE 1.72\%，MASE 0.540，SSM（固定傾き）はRMSE 8,135，MAE 6,729，MAPE 1.71\%，MASE 0.538であった．図-\ref{fig:section6-forecast}からも，両SSMは夏季・年末の季節ピークを含め実測値に概ね追随しており，傾きノイズを0に固定したことによる予測挙動の差は極めて小さいことが確認できる．なお，同じ外生ダミーを与えた事前設定のSARIMAX$(1,1,1)(1,1,1)_{12}$はRMSE 8,197，MASE 0.550とSSMに近い値であったが，学習時の収束警告を伴うため参考値にとどめる．
+
+\par\noindent\begin{minipage}{\linewidth}
+  \vspace{0.9\baselineskip}
+  \centering
+  \includegraphics[width=0.98\linewidth]{figures/section6_forecast_comparison.png}
+  \refstepcounter{figure}\label{fig:section6-forecast}\\[-1mm]
+  \jscecaption{図-\thefigure}{直近期間評価（2024年1月〜2026年2月）における実測値と予測値の推移}
+  \vspace{0.9\baselineskip}
+\end{minipage}\par
+
+また，COVID初期1年を含む期間までを学習する補助設定（2002年4月から2021年2月までの227か月を学習期間，2021年3月から2023年5月までの27か月を評価期間）では，SSM（基準モデル）のRMSE，MAE，MAPEおよびMASEは18,236，14,561，3.67\%，1.180，SSM（固定傾き）は18,245，14,565，3.67\%，1.180と両仕様はほぼ同一であった．一方，同一期間における季節ナイーブ（無条件）はRMSE 19,348，MAE 14,410，MAPE 3.61\%，MASE 1.167であり，MAE・MAPE・MASEではSSMとほぼ同程度にとどまる．さらに評価期間を統計切替の前後で分解すると，切替前の2021年3月〜12月（$n=10$）ではSSM（基準モデル）がRMSE 13,483，MAPE 2.69\%，MASE 0.898と季節ナイーブ（RMSE 18,923，MAPE 3.32\%，MASE 1.097）を大きく上回るのに対し，未学習の統計切替後にあたる2022年8月〜2023年5月（$n=10$）ではSSMがRMSE 22,735，MAPE 5.09\%，MASE 1.584へ悪化し季節ナイーブ（RMSE 15,542，MAPE 3.59\%，MASE 1.112）を下回った．これは，この学習期間では2022年8月以降の後続統計ダミーが未発生（全期間0）で水準補正を学習できないためであり，未学習の統計切替を跨ぐ局面では条件付きSSMの精度優位が保たれないことを具体的に示している．
+
+以上の結果より，直近期間評価では後続統計レジームが継続する条件のもとで両SSMが安定した予測精度を示し，傾きノイズの有無が予測挙動を大きく左右しないことが確認された．一方，未発生イベントや統計切替を跨ぐ予測には限界があるため，本予測評価は構造分解の整合性を確認する補助的検証として位置づける．
+
+\section{結論}
+本研究は，日本の宅配便取扱個数の長期月次系列（2002年4月〜2026年2月）を対象に，状態空間モデルを用いて観測系列の構造変化をトレンド，時変月次季節成分，指定イベント期間の水準差，および統計切替に伴う水準補正へ分解し，その頑健性と予測挙動を検証した．主な知見は以下の三点に整理される．
+
+第一に，旧統計（大手14社）から後続統計（大手3社）への2022年8月の切替に伴う水準補正は$-4.43\%$（95\%信頼区間：$-8.94\%\text{〜}+0.30\%$，$p=0.066$）と推定され，令和4年度の年次宅配便実績\cite{mlit_parcel_fy2022}が示す上位3社シェア（約95.0\%，カバレッジ差約$-5.0\%$）と高い整合性を示した．この補正を明示的に分離することで，トレンド成分が統計切替を跨いでも滑らかな上昇基調として把握できた．統計接続に伴う不連続を分離せずに公的系列を解釈すると，近年の宅配便需要を実態以上に低く見積もる恐れがあるため，長期的な物流需要把握や輸送計画立案の基礎資料整備において接続補正の明示的導入は実務的意義が大きい．
+
+第二に，基準モデルの成分分解から，長期トレンドの上昇に加え，時変する月次季節成分（$\hat{\sigma}_\gamma^2=5.36\times10^{-5}$，$p<0.001$）の相対ピーク振幅が2002年頃の約$+0.40$から2025年頃の約$+0.25$へと継続的に縮小していることが明らかになった．これは，宅配便需要が季節贈答中心のピーク集中型から，EC普及を背景とした通年平準化型へと移行していることを示唆しており，物流拠点容量や配送人員の計画においても，特定繁忙期への一時対応から通年的な基礎輸送力の確保へと重心を見直す必要性を裏付ける．また，イベントダミーの中では第1回緊急事態宣言期のCOVID初期波（$+5.25\%$，$p=0.004$）が明確に有意であった一方，長期ステップダミーは確率的水準$\mu_t$との識別競合により標準誤差が大きくなる構造が確認された．
+
+第三に，モデル仕様の頑健性確認および予測評価から，傾きノイズ分散を0に固定した固定傾きモデルでも主要係数，成分分解，標準化一歩先予測誤差の無相関性（ラグ12：$p=0.689$，ラグ24：$p=0.945$），および直近期間評価の条件付き予測誤差（MAPE $1.71\%$対$1.72\%$）が基準モデルとほぼ一致することが確認された．COVID期終点設定でも5類移行時期（2023年5月）が収束仕様の中で最良であった．一方，水準ノイズ分散の過度な制約や決定的線形トレンドは適合度悪化・未収束を招くため，確率的水準を保持した枠組みが妥当である．
+
+本研究にはいくつかの限界と今後の課題が残されている．第一に，後続統計ダミーによる水準補正（$-4.43\%$）は年次実績のシェア差と概ね整合したものの，接続系列に対する一定水準差の近似であるため，切替前後の月次ベースでの事業者構成変化や個別集計変更まで完全に除去するものではない．第二に，イベントダミーは指定期間の条件付き水準差を表す操作的変数であり，各事象の因果効果の識別には事業者別データや運賃・EC指標などの連続外生変数の導入が必要である．第三に，標準化一歩先予測誤差に有意な自己相関は認められなかったものの，事後平滑化残差には災害や増税前駆け込みなどの単発ショックが残るため，外れ値対応や将来の外生情報を未知とするローリング予測検証を今後の課題とする．
+
+\bibliographystyle{jsce}
+\bibliography{references}
+
+\end{multicols}
+\noindent\begin{minipage}{\textwidth}
+\begin{flushright}
+{\bfseries\fontsize{9pt}{11pt}\selectfont (Received ?)}\\
+{\bfseries\fontsize{9pt}{11pt}\selectfont (Accepted ?)}
+\end{flushright}
+\vspace{10mm}
+\begin{center}
+\begin{minipage}{150mm}
+\centering
+{\bfseries\fontsize{12pt}{15pt}\selectfont
+TIME SERIES ANALYSIS OF STRUCTURAL CHANGES\\
+IN PARCEL DELIVERY VOLUMES: DECOMPOSITION AND\\
+FORECAST EVALUATION USING A STATE SPACE MODEL\par}
+\vspace{\baselineskip}
+{\fontsize{12pt}{15pt}\selectfont
+Fuga~TERASHIMA, Yugo~AKABANE, Takumi~FUYUKI and Tomoyuki~HIGUCHI\par}
+\vspace{\baselineskip}
+{\fontsize{10pt}{13pt}\selectfont
+\parbox{\linewidth}{\setlength{\parindent}{1.5em}\indent This study examines monthly Japanese parcel delivery volumes from April 2002 to February 2026 after linking the discontinued survey (14 major carriers) and its successor statistics (3 major carriers). Using a state space model, the observed log series is decomposed into a stochastic trend, time-varying monthly seasonality, level differences associated with specified event periods (freight-rate revisions and COVID-19 phases), and a level adjustment for the August 2022 statistical transition. The baseline local linear trend model identifies a statistically significant positive shock during the initial COVID-19 wave ($+5.25\%$, $p=0.004$), a negative level adjustment after the statistical transition ($-4.43\%$, $p=0.066$), and a sustained narrowing of relative seasonal peak amplitudes (from approximately $+0.40$ to $+0.25$), indicating year-round demand smoothing driven by everyday e-commerce. Fixing the slope-noise variance at zero yields nearly identical coefficients, decompositions, innovation diagnostics, and recent conditional forecast errors, whereas strongly constraining the level-noise variance worsens fit and alters dummy estimates due to identification competition with the stochastic level. Because unobserved factors are not fully controlled for, estimated event coefficients are interpreted as conditional level differences rather than causal effects.}\par}
+\end{minipage}
+\end{center}
+\end{minipage}
+
+\end{document}
