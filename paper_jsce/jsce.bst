@@ -109,7 +109,11 @@ STRINGS { s t }
 FUNCTION {output.nonnull}
 { 's :=
   output.state mid.sentence =
-    { ", " * write$ }
+    { is.kanji.entry
+        { "，" * write$ }
+        { ", " * write$ }
+      if$
+    }
     { output.state after.colon =
         { is.kanji.entry
             { "：" * write$ }
@@ -164,7 +168,10 @@ FUNCTION {fin.entry}
   newline$
 }
 FUNCTION {fin.entry.note}
-{ add.period$
+{ is.kanji.entry
+    { "．" * }
+    { add.period$ }
+  if$
   write$
   note empty$
     'skip$
@@ -260,7 +267,11 @@ FUNCTION {format.names}
       nameptr #1 >
 	{ namesleft #1 >
 
-	    {", " * t * }
+	    { s is.kanji.str$
+	        { "，" * t * }
+	        { ", " * t * }
+	      if$
+	    }
 
 
 	    { t "others" =
@@ -276,7 +287,7 @@ FUNCTION {format.names}
  		}
  		{ s is.kanji.str$
 
- 		    {", " * t * }
+ 		    {"，" * t * }
 
 
 

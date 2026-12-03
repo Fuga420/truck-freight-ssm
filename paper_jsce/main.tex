@@ -10,12 +10,12 @@
 \usepackage{array}
 \usepackage{booktabs}
 \usepackage{multicol}
-\usepackage{url}
+\usepackage{xurl}
 
 % 土木学会論文集和文原稿作成例に合わせた基本設定．
 \setlength{\columnsep}{6mm}
 \linespread{0.99}\selectfont
-\pagestyle{plain}
+\pagestyle{empty}
 \renewcommand{\thesection}{\arabic{section}.}
 
 % 原稿作成例の見出し階層：章（11 pt），節・項（10 pt）．
@@ -45,7 +45,7 @@
        {\settowidth\labelwidth{\@biblabel{#1}}%
         \leftmargin\labelwidth
         \advance\leftmargin\labelsep
-        \itemsep=3pt
+        \itemsep=2pt
         \parsep=0pt
         \@openbib@code
         \usecounter{enumiv}%
@@ -69,9 +69,9 @@
 寺嶋 風雅\textsuperscript{1}・赤羽根 悠吾\textsuperscript{2}・冬木 拓実\textsuperscript{1}・樋口 知之\textsuperscript{3}
 }
 \newcommand{\jaffiliations}{
-\textsuperscript{1}会員区分：非会員　所属1：中央大学大学院\\
-\textsuperscript{2}会員区分：非会員　所属2：中央大学\\
-\textsuperscript{3}会員区分：非会員　所属3：中央大学理工学術院\\
+\textsuperscript{1}非会員　中央大学大学院（〒112-8551 東京都文京区春日1-13-27）\\
+\textsuperscript{2}非会員　中央大学（〒112-8551 東京都文京区春日1-13-27）\\
+\textsuperscript{3}非会員　中央大学理工学術院（〒112-8551 東京都文京区春日1-13-27）\\
 E-mail: a21.gn8t@gmail.com
 }
 
@@ -87,10 +87,10 @@ E-mail: a21.gn8t@gmail.com
       \vspace{5mm}
       {\fontsize{9pt}{12pt}\selectfont \jaffiliations\par}
       \vspace{10mm}
-      \raggedright
-      {\fontsize{9pt}{12pt}\selectfont
+      {\fontsize{9pt}{12pt}\selectfont\setlength{\parindent}{1zw}\indent
       本研究は，日本の宅配便取扱個数の長期月次系列を対象に，状態空間モデルを用いて観測系列の構造変化をトレンド，月次季節成分，イベント期間に対応する水準差，および後続統計への切替に伴う水準補正に分解した．2002年4月から2026年2月までの接続済み系列に対する推定の結果，COVID初期波に対応する正方向の水準差と，後続統計接続に伴う負方向の水準補正を区別して記述できることを確認した．また，傾きノイズ分散を0に固定した固定傾きモデルでも主要係数，成分分解および直近期間の条件付き予測誤差は基準モデルと概ね同程度であった．一方，水準ノイズ分散を強く制約すると適合度と係数が変化し，残差自己相関も残るため，各係数は因果効果ではなく指定期間に対応するモデル上の水準差として解釈する．\par}
       \vspace{\baselineskip}
+      \raggedright
       {\fontsize{10pt}{12pt}\selectfont {\bfseries\itshape Key Words:\ }\textit{parcel delivery volume, state space model, structural change, time series analysis, forecast evaluation}\par}
       \vspace{10mm}
   \end{minipage}
@@ -229,16 +229,17 @@ y_t=\mu_t+\gamma_t+\boldsymbol{\beta}^{\prime}\boldsymbol{d}_t+\varepsilon_t .
 
 本章では，第2章で定義した接続済み宅配便取扱個数系列に対する基準モデルの推定結果を示す．
 
+\subsection{基準モデルの適合と成分分解}
+基準モデルは287か月の対数系列に対して収束し，対数尤度は584.0694である．観測値と適合値，トレンド，季節成分および残差を図-\ref{fig:section4-tr0-components}に示す．
+
 \par\noindent\begin{minipage}{\linewidth}
-  \vspace{0.8\baselineskip}
+  \vspace{0.6\baselineskip}
   \centering
   \includegraphics[width=0.95\linewidth]{figures/section4_tr0_components_column.png}
   \refstepcounter{figure}\label{fig:section4-tr0-components}\\[-1mm]
   {\fontsize{9pt}{11pt}\selectfont {\gtfamily\bfseries 図-\thefigure}\quad 基準モデルの成分分解\par}
-  \vspace{0.8\baselineskip}
+  \vspace{0.6\baselineskip}
 \end{minipage}\par
-\subsection{基準モデルの適合と成分分解}
-基準モデルは287か月の対数系列に対して収束し，対数尤度は584.0694である．観測値と適合値，トレンド，季節成分および残差を図-\ref{fig:section4-tr0-components}に示す．
 
 観測値と適合値は，月次の季節変動と長期的な水準上昇に概ね追随している．ただし，適合値と観測値の差が全期間で小さいことを意味するものではなく，残差診断を踏まえて解釈する必要がある．トレンド成分は長期的な上昇を基本としつつ時期により水準の変化を示し，季節成分は月次の周期変動を表している．これらを状態成分として明示的に分離することで，季節的な変動をイベント項や長期トレンドに過度に帰属させることを避けている．
 
@@ -254,13 +255,13 @@ y_t=\mu_t+\gamma_t+\boldsymbol{\beta}^{\prime}\boldsymbol{d}_t+\varepsilon_t .
   \renewcommand{\arraystretch}{0.95}
   \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
     \toprule
-    変数 & 推定値 & 標準誤差 & 比率換算値 \\
+    変数 & 推定値 & 標準誤差 & 比率換算値(\%) \\
     \midrule
-    運賃改定期 & $-0.02335$ & $0.02721$ & $-2.308\%$ \\
-    COVID期 & $0.03047$ & $0.01865$ & $+3.094\%$ \\
-    COVID初期波 & $0.05120$ & $0.01787$ & $+5.253\%$ \\
-    2021年局面 & $0.01618$ & $0.01263$ & $+1.631\%$ \\
-    後続統計接続 & $-0.04530$ & $0.02464$ & $-4.429\%$ \\
+    運賃改定期 & $-0.02335$ & $0.02721$ & $-2.308$ \\
+    COVID期 & $0.03047$ & $0.01865$ & $+3.094$ \\
+    COVID初期波 & $0.05120$ & $0.01787$ & $+5.253$ \\
+    2021年局面 & $0.01618$ & $0.01263$ & $+1.631$ \\
+    後続統計接続 & $-0.04530$ & $0.02464$ & $-4.429$ \\
     \bottomrule
   \end{tabular*}
   \par\vspace{1mm}\raggedright\fontsize{8pt}{10pt}\selectfont
@@ -308,7 +309,7 @@ y_t=\mu_t+\gamma_t+\boldsymbol{\beta}^{\prime}\boldsymbol{d}_t+\varepsilon_t .
 
 直近期間評価では，2002年4月から2023年12月までの261か月を学習期間，2024年1月から2026年2月までの26か月を評価期間とした．評価指標は，実測値と予測値を原系列の宅配便取扱個数スケールに戻して計算したRMSE，MAE，MAPEおよびMASEである．比較対象には，前年同月値を用いる季節ナイーブ，基準モデルに対応するSSM（基準モデル），固定傾きモデルに対応するSSM（固定傾き）を採用した．
 
-状態空間モデルでは，対数尺度の予測値を$\widehat{q}_t=\exp(\widehat{y}_t)$により原系列へ単純逆変換した．予測分散を用いた対数正規バイアス補正は行っていない．また，MASEの分母には学習期間の12か月季節ナイーブ誤差，すなわち$d_{12}=(n-12)^{-1}\sum_{t=13}^{n}|q_t-q_{t-12}|$を用いた\cite{hyndman2006}．
+状態空間モデルでは，対数尺度の予測値を$\hat{q}_t=\exp(\hat{y}_t)$により原系列へ単純逆変換した．予測分散を用いた対数正規バイアス補正は行っていない．また，MASEの分母には学習期間（$n=261$）の12か月季節ナイーブ誤差，すなわち$d_{12}=(n-12)^{-1}\sum_{t=13}^{n}|q_t-q_{t-12}|$を用いた\cite{hyndman2006}．
 
 予測の情報条件を区別する必要がある．季節ナイーブは将来の外生変数を用いない無条件予測である．一方，SSMの条件付き予測（conditional forecast）は，学習期間のみでパラメータを推定し，評価期間の目的変数を予測時に用いず，評価期間における運賃改定期ダミー，COVID期ダミー，COVID初期波ダミー，2021年局面ダミーおよび後続統計ダミーの値を既知として与えた予測である．直近期間評価では，この外生ダミーの値は各評価月について$(0,0,0,0,1)$であり，後続統計レジームの継続を既知とした条件付き予測に相当する．したがって，両者の指標を同一の情報条件に基づく単純な順位として解釈せず，各条件下の予測誤差として読む必要がある．
 
@@ -331,7 +332,7 @@ y_t=\mu_t+\gamma_t+\boldsymbol{\beta}^{\prime}\boldsymbol{d}_t+\varepsilon_t .
     \bottomrule
   \end{tabular*}
   \par\vspace{1mm}\raggedright\fontsize{8pt}{10pt}\selectfont
-  注）季節ナイーブは無条件予測，SSMは評価期間の外生ダミーを既知として与えた条件付き予測である．指標は原系列スケールで計算した．\par
+  注）季節ナイーブは無条件予測，SSMは評価期間の外生ダミーを既知として与えた条件付き予測である．指標は原系列スケールで計算し，RMSEおよびMAEの単位は千個である．\par
   \vspace{0.8\baselineskip}
 \end{minipage}\par
 
@@ -362,7 +363,7 @@ y_t=\mu_t+\gamma_t+\boldsymbol{\beta}^{\prime}\boldsymbol{d}_t+\varepsilon_t .
 {\bfseries\fontsize{9pt}{11pt}\selectfont (Received ?)}\\
 {\bfseries\fontsize{9pt}{11pt}\selectfont (Accepted ?)}
 \end{flushright}
-\vspace{8mm}
+\vspace{5mm}
 \begin{center}
 \begin{minipage}{150mm}
 \centering
@@ -371,7 +372,7 @@ TIME SERIES ANALYSIS OF STRUCTURAL CHANGES IN PARCEL DELIVERY VOLUMES:\\
 DECOMPOSITION AND FORECAST EVALUATION USING A STATE SPACE MODEL\par}
 \vspace{\baselineskip}
 {\fontsize{12pt}{15pt}\selectfont
-Fuga TERASHIMA\textsuperscript{1}, Yugo AKABANE\textsuperscript{2}, Takumi FUYUKI\textsuperscript{1} and Tomoyuki HIGUCHI\textsuperscript{3}\par}
+Fuga~TERASHIMA\textsuperscript{1}, Yugo~AKABANE\textsuperscript{2}, Takumi~FUYUKI\textsuperscript{1} and Tomoyuki~HIGUCHI\textsuperscript{3}\par}
 \vspace{\baselineskip}
 {\fontsize{10pt}{13pt}\selectfont
 \parbox{\linewidth}{\noindent This study examines monthly Japanese parcel delivery volumes from April 2002 to February 2026 after linking the discontinued survey and its successor statistics. Using a state space model, the observed log series is decomposed into a trend component, monthly seasonality, level differences associated with specified event periods (freight-rate revisions and COVID-19 phases), and a level adjustment for the statistical linkage from August 2022 onward. The baseline local linear trend model separates the positive level difference during the initial COVID-19 wave from the negative level adjustment following the statistical transition. Robustness checks show that fixing the slope-noise variance at zero yields similar event coefficients, decompositions, and conditional forecast errors in the recent evaluation period, whereas strongly constraining the level-noise variance worsens model fit and alters coefficient magnitudes. Because residual autocorrelation remains and unobserved factors are not controlled for, the estimated coefficients are interpreted as model-based level differences rather than causal effects.}\par}
